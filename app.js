@@ -3,8 +3,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 
 
-const STORAGE_KEY = 'cumple_universo_3d_v3';
-const OPENED_KEY = 'cumple_universo_3d_opened_v3';
+const STORAGE_KEY = 'cumple_universo_3d_v4';
+const OPENED_KEY = 'cumple_universo_3d_opened_v4';
 
 const DEFAULT_QUALITIES = [
   { id: 'q1', emoji: '💛', quality: 'Empatía', message: 'Tienes un corazón capaz de sentir lo que otros callan. Que este nuevo año te devuelva multiplicado todo el cariño que siembras.' },
@@ -81,7 +81,7 @@ const btnSaveApply = document.getElementById('btn-save-apply');
 // Audio Web Audio API
 
 // cancion dedicada
-const music = new Audio('/musica/cancion.mp3');
+const music = new Audio('./musica/cancion.mp3');
 music.loop = true;
 music.volume = 0.5;
 let musicStarted = false;
