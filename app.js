@@ -3,8 +3,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 
 
-const STORAGE_KEY = 'cumple_universo_3d_v4';
-const OPENED_KEY = 'cumple_universo_3d_opened_v4';
+const STORAGE_KEY = 'cumple_universo_3d_v5';
+const OPENED_KEY = 'cumple_universo_3d_opened_v5';
 
 const DEFAULT_QUALITIES = [
   { id: 'q1', emoji: '💛', quality: 'Empatía', message: 'Tienes un corazón capaz de sentir lo que otros callan. Que este nuevo año te devuelva multiplicado todo el cariño que siembras.' },
