@@ -5,6 +5,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const STORAGE_KEY = 'cumple_universo_3d_v5';
 const OPENED_KEY = 'cumple_universo_3d_opened_v5';
+function loadState() {}
+function saveState() {}
 
 const DEFAULT_QUALITIES = [
   { id: 'q1', emoji: '💛', quality: 'Empatía', message: 'Tienes un corazón capaz de sentir lo que otros callan. Que este nuevo año te devuelva multiplicado todo el cariño que siembras.' },
@@ -82,10 +84,9 @@ const btnSaveApply = document.getElementById('btn-save-apply');
 
 // cancion dedicada
 const music = new Audio('./musica/cancion.mp3');
-music.loop = true;
-music.volume = 0.5;
-let musicStarted = false;
-
+music.addEventListener('error', () => {
+  console.error('No se pudo cargar la canción:', music.src);
+});
 //sonido interactivo
 
 let audioCtx = null;
@@ -521,7 +522,7 @@ function startGiftExplosion() {
   musicStarted = true;
   state.soundEnabled = true;
   btnSound.textContent = '🔊 Sonido: ON';
-  music.play().catch(() => {});
+  music.play().catch((err) => console.error('play falló:', err));
 }
 
   playChime('explosion');
