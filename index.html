@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Un universo lleno de ti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style/styles.css" />
+</head>
+<body>
+  <!-- Contenedor WebGL de Three.js -->
+  <div id="scene-container" aria-hidden="true"></div>
+
+  <!-- Capa de etiquetas proyectadas en 3D para cada mini regalo -->
+  <div id="labels-layer" aria-live="polite"></div>
+
+  <!-- Barra superior HUD -->
+  <header class="hud-header">
+    <div class="hud-pill">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="progress-counter">0 / 0 cualidades abiertas</span>
+    </div>
+
+    <nav class="hud-actions" aria-label="Controles del universo">
+      <button id="btn-sound" type="button" class="hud-btn">🔇 Sonido: OFF</button>
+      <button id="btn-camera-reset" type="button" class="hud-btn hidden">🎥 Centrar cámara</button>
+      <button id="btn-reexplode" type="button" class="hud-btn hud-btn--gold hidden">💥 Re-explotar</button>
+      <button id="btn-close-universe" type="button" class="hud-btn hidden">✕ Cerrar</button>
+      <button id="btn-customize" type="button" class="hud-btn hud-btn--violet">✨ Personalizar</button>
+    </nav>
+  </header>
+
+  <!-- Escena inicial (antes de destapar) -->
+  <main id="hero-overlay" class="hero-overlay">
+    <p class="hero-eyebrow">¡Feliz Cumpleaños!</p>
+    <h1 id="birthday-title" class="hero-title">
+      Universo de <span id="birthday-name">"kristoffer"</span>
+    </h1>
+    <p id="birthday-dedication" class="hero-dedication">
+      Que cada estrella que hoy se enciende te recuerde lo extraordinario que eres.
+    </p>
+    <button id="btn-open-gift" type="button" class="cta-btn">
+      Destapar regalo
+    </button>
+    <p class="hero-hint">
+      Haz clic en el regalo o arrastra para orbitar por el universo
+    </p>
+  </main>
+
+  <!-- Modal de lectura de cualidad -->
+  <div id="note-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-quality">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modal-emoji" class="modal-emoji" aria-hidden="true">✨</span>
+          <div>
+            <p class="modal-kicker">Cualidad cósmica</p>
+            <h2 id="modal-quality" class="modal-title">Empatía</h2>
+          </div>
+        </div>
+        <button id="btn-close-modal" type="button" class="icon-btn" aria-label="Cerrar nota">✕</button>
+      </div>
+
+      <p id="modal-message" class="modal-message"></p>
+
+      <div class="modal-footer">
+        <span id="modal-status" class="badge-opened">✓ Marcada como abierta</span>
+        <div class="modal-nav">
+          <button id="btn-prev-note" type="button" class="hud-btn">← Anterior</button>
+          <button id="btn-next-note" type="button" class="hud-btn hud-btn--gold">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel lateral de personalización -->
+  <aside id="customize-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawer-title" class="drawer-title">Personalizar universo</h2>
+          <p class="drawer-subtitle">Guardado automático en localStorage</p>
+        </div>
+        <button id="btn-close-customize" type="button" class="icon-btn" aria-label="Cerrar panel">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="field-group">
+          <label for="input-name" class="field-label">Nombre</label>
+          <input id="input-name" type="text" maxlength="40" class="field-input" placeholder="Ej. Valeria" />
+        </div>
+
+        <div class="field-group">
+          <label for="input-dedication" class="field-label">Dedicatoria principal</label>
+          <textarea id="input-dedication" rows="2" maxlength="180" class="field-input" placeholder="Escribe una dedicatoria..."></textarea>
+        </div>
+
+        <div class="editor-box">
+          <p class="field-label">Agregar nueva cualidad</p>
+          <div class="editor-row">
+            <input id="new-emoji" type="text" maxlength="4" value="🌟" class="field-input emoji-input" aria-label="Emoji" />
+            <input id="new-quality" type="text" maxlength="30" class="field-input" placeholder="Cualidad (ej. Paciencia)" />
+          </div>
+          <textarea id="new-message" rows="2" maxlength="260" class="field-input" placeholder="Mensaje de cumpleaños para esta cualidad..."></textarea>
+          <button id="btn-add-quality" type="button" class="cta-btn cta-btn--full">+ Añadir nota de cualidad</button>
+          <p id="form-feedback" class="form-feedback hidden"></p>
+        </div>
+
+        <div class="notes-section">
+          <div class="notes-toolbar">
+            <h3 class="field-label">Notas actuales (<span id="notes-count">0</span>)</h3>
+            <button id="btn-reset-defaults" type="button" class="link-btn">Restaurar predeterminadas</button>
+          </div>
+          <div id="notes-list" class="notes-list"></div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button id="btn-reset-opened" type="button" class="hud-btn">Reiniciar marcadas</button>
+        <button id="btn-save-apply" type="button" class="hud-btn hud-btn--gold">Guardar y aplicar</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="flash" class="flash"></div>
+
+<div id="finale-modal" class="finale-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="finale-title">
+  <div class="finale-card">
+    <p class="modal-kicker">Mensaje final</p>
+    <h2 id="finale-title" class="finale-title">Para ti</h2>
+    <p id="finale-text" class="finale-text"></p>
+    <button id="btn-finale-close" type="button" class="cta-btn">Volver al inicio ✨</button>
+  </div>
+</div>
+
+  <!-- Three.js (ES Modulo via CDN) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
