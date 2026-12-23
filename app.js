@@ -84,9 +84,12 @@ const btnSaveApply = document.getElementById('btn-save-apply');
 
 // cancion dedicada
 const music = new Audio('./musica/cancion.mp3');
+music.loop = true;
+music.volume = 0.5;
 music.addEventListener('error', () => {
   console.error('No se pudo cargar la canción:', music.src);
 });
+let musicStarted = false;
 //sonido interactivo
 
 let audioCtx = null;
