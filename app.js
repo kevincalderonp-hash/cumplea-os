@@ -3,8 +3,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 
 
-const STORAGE_KEY = 'cumple_universo_3d_v5';
-const OPENED_KEY = 'cumple_universo_3d_opened_v5';
+// const STORAGE_KEY = 'cumple_universo_3d_v5';
+// const OPENED_KEY = 'cumple_universo_3d_opened_v5';
 function loadState() {}
 function saveState() {}
 
@@ -115,34 +115,34 @@ function playChime(mode = 'explosion') {
   }
 }
 
-// Persistencia
-function loadState() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (saved) {
-      if (saved.name) state.name = saved.name;
-      if (saved.dedication) state.dedication = saved.dedication;
-      if (Array.isArray(saved.qualities) && saved.qualities.length) state.qualities = saved.qualities;
-    }
-    const opened = JSON.parse(localStorage.getItem(OPENED_KEY) || '[]');
-    if (Array.isArray(opened)) state.openedIds = new Set(opened);
-  } catch {
-    // Usar valores por defecto
-  }
-}
+// // Persistencia
+// function loadState() {
+//   try {
+//     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+//     if (saved) {
+//       if (saved.name) state.name = saved.name;
+//       if (saved.dedication) state.dedication = saved.dedication;
+//       if (Array.isArray(saved.qualities) && saved.qualities.length) state.qualities = saved.qualities;
+//     }
+//     const opened = JSON.parse(localStorage.getItem(OPENED_KEY) || '[]');
+//     if (Array.isArray(opened)) state.openedIds = new Set(opened);
+//   } catch {
+//     // Usar valores por defecto
+//   }
+// }
 
-function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      name: state.name,
-      dedication: state.dedication,
-      qualities: state.qualities
-    }));
-    localStorage.setItem(OPENED_KEY, JSON.stringify([...state.openedIds]));
-  } catch {
-    // Ignorar errores de cuota
-  }
-}
+// function saveState() {
+//   try {
+//     localStorage.setItem(STORAGE_KEY, JSON.stringify({
+//       name: state.name,
+//       dedication: state.dedication,
+//       qualities: state.qualities
+//     }));
+//     localStorage.setItem(OPENED_KEY, JSON.stringify([...state.openedIds]));
+//   } catch {
+//     // Ignorar errores de cuota
+//   }
+// }
 
 function updateHUD() {
   birthdayNameEl.textContent = state.name;
